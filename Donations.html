@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SKCM GoSeva Aasramam Donations</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family: 'Segoe UI', sans-serif;
+      background-image: url(bgim.jpg);
+      background-size: cover;
+      color:#5a3d1e;
+      overflow-x:hidden;
+    }
+
+    /* Floating Divine Glow */
+    body::before{
+      content:"";
+      position:fixed;
+      width:400px;
+      height:400px;
+      background:rgba(255,200,120,0.25);
+      border-radius:50%;
+      top:-100px;
+      left:-100px;
+      filter:blur(80px);
+      animation:floatGlow 8s infinite alternate;
+      z-index:-1;
+    }
+
+    @keyframes floatGlow{
+      0%{
+        transform:translateY(0px) translateX(0px);
+      }
+      100%{
+        transform:translateY(60px) translateX(60px);
+      }
+    }
+
+    
+    @keyframes rotateOm{
+      from{
+        transform:rotate(0deg);
+      }
+      to{
+        transform:rotate(360deg);
+      }
+    }
+
+    header h1{
+      font-size:50px;
+      margin-bottom:10px;
+      animation:fadeDown 1.5s ease;
+      text-shadow:0 0 10px rgba(255,255,255,0.3);
+    }
+
+    header p{
+      font-size:20px;
+      animation:fadeUp 2s ease;
+    }
+
+    .hero{
+      max-width:850px;
+      margin:60px auto;
+      background:rgba(255,255,255,0.7);
+      backdrop-filter:blur(10px);
+      padding:20px;
+      border-radius:25px;
+      text-align:center;
+      box-shadow:0 10px 35px rgba(0,0,0,0.12);
+      animation:heroFade 2s ease;
+      border:2px solid rgba(201,139,71,0.2);
+    }
+
+    .hero h2{
+      font-size:38px;
+      color:#8b5e3c;
+      margin-bottom:25px;
+      animation:pulseText 3s infinite;
+    }
+
+    @keyframes pulseText{
+      0%{
+        transform:scale(1);
+      }
+      50%{
+        transform:scale(1.03);
+      }
+      100%{
+        transform:scale(1);
+      }
+    }
+
+    .hero p{
+      font-size:20px;
+      line-height:1.9;
+      margin-bottom:25px;
+      color:#5e4328;
+    }
+
+    .btn{
+      display:inline-block;
+      margin-top:20px;
+      padding:16px 42px;
+      background:linear-gradient(to right,#c98b47,#8b5e3c);
+      color:white;
+      text-decoration:none;
+      border-radius:50px;
+      font-size:22px;
+      font-weight:bold;
+      letter-spacing:1px;
+      transition:0.4s;
+      position:relative;
+      overflow:hidden;
+      animation:glow 2s infinite;
+    }
+
+    .btn::before{
+      content:"";
+      position:absolute;
+      width:100%;
+      height:100%;
+      background:rgba(255,255,255,0.3);
+      top:0;
+      left:-100%;
+      transform:skewX(-30deg);
+      transition:0.6s;
+    }
+
+    .btn:hover::before{
+      left:120%;
+    }
+
+    .btn:hover{
+      transform:scale(1.08);
+      box-shadow:0 0 25px rgba(201,139,71,0.9);
+    }
+
+    @keyframes glow{
+      0%{
+        box-shadow:0 0 10px rgba(201,139,71,0.5);
+      }
+      50%{
+        box-shadow:0 0 28px rgba(201,139,71,1);
+      }
+      100%{
+        box-shadow:0 0 10px rgba(201,139,71,0.5);
+      }
+    }
+
+    footer{
+      margin-top:80px;
+      text-align:center;
+      padding:25px;
+      background:#8b5e3c;
+      color:white;
+      font-size:17px;
+      letter-spacing:1px;
+    }
+
+    @keyframes fadeDown{
+      from{
+        opacity:0;
+        transform:translateY(-30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes heroFade{
+      from{
+        opacity:0;
+        transform:scale(0.9);
+      }
+      to{
+        opacity:1;
+        transform:scale(1);
+      }
+    }
+
+    @media(max-width:768px){
+
+      header h1{
+        font-size:34px;
+      }
+
+      .hero{
+        margin:30px 15px;
+        padding:35px 20px;
+      }
+
+      .hero h2{
+        font-size:28px;
+      }
+
+      .hero p{
+        font-size:17px;
+      }
+
+      .btn{
+        font-size:18px;
+        padding:14px 28px;
+      }
+
+    }
+
+  </style>
+
+</head>
+<body>
+
+  
+
+  <section class="hero">
+
+    <h2>Temple Development & GoShala Seva</h2>
+
+    <p>
+      Your valuable donation helps in Temple Development,
+      GoShala maintenance, cow protection, Annadanam,
+      and spiritual activities.
+      <br><br>
+      "GoSeva is God Seva"
+    </p>
+
+    <p>
+      Every contribution brings peace, blessings,
+      and supports sacred spiritual service.
+    </p>
+
+    <a href="donations1.html" class="btn">Donate Now</a>
+
+  </section>
+
+  <footer>
+    <p>© 2026 SKCM GoSeva Aasramam | Serving Cows, Humanity & Dharma</p>
+  </footer>
+
+</body>
+</html>sss

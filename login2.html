@@ -1,0 +1,186 @@
+<html>
+    <head>
+
+
+        <title>LOGIN FORM</title>
+        <style>
+body{
+    background-image: url(kbgm2.jpj.png);
+    background-repeat:no-repeat;
+    background-size: cover;
+
+    overflow: hidden;
+}
+
+/* Spiritual glowing background effect */
+body::before{
+    content: "";
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.12), transparent 60%);
+    animation: aura 10s linear infinite;
+    z-index: -1;
+}
+
+@keyframes aura{
+    0%{
+        transform: rotate(0deg);
+    }
+    100%{
+        transform: rotate(360deg);
+    }
+}
+
+h1{
+    background-color: rgba(255, 255, 255, 0.74);
+    color:red;
+    padding: 10px;
+    border-radius: 15px;
+    box-shadow: 0px 0px 25px gold;
+    animation: divineGlow 2s infinite alternate;
+}
+
+@keyframes divineGlow{
+    from{
+        box-shadow: 0px 0px 10px gold;
+    }
+    to{
+        box-shadow: 0px 0px 30px orange;
+    }
+}
+
+.card{
+    background-color: rgba(0, 255, 255, 0.178);
+    width: 400px;
+    height: auto;
+}
+
+table{
+    padding: 36px 40px ;
+    background-color: rgba(245, 245, 245, 0.555);
+    border-radius: 20px;
+    box-shadow: 0px 0px 30px rgba(255,255,255,0.6);
+    animation: floatBox 4s ease-in-out infinite;
+}
+
+@keyframes floatBox{
+    0%{
+        transform: translateY(0px);
+    }
+    50%{
+        transform: translateY(-10px);
+    }
+    100%{
+        transform: translateY(0px);
+    }
+}
+
+th{
+    font-size: larger;
+    border: none;
+    color: rgb(7, 7, 7);
+    text-shadow: 1px 1px 3px white;
+}
+
+input{
+    background-color: rgba(0, 255, 255, 0.249);
+    border-radius: 10px;
+    border: 2px solid white;
+    padding: 8px;
+    transition: 0.4s;
+}
+
+input:focus{
+    background-color: rgba(255,255,255,0.8);
+    box-shadow: 0px 0px 15px cyan;
+    transform: scale(1.05);
+}
+
+button{
+    background: linear-gradient(to right, orange, gold);
+    border:none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.4s;
+    animation: pulse 2s infinite;
+}
+
+button:hover{
+    transform: scale(1.1);
+    box-shadow: 0px 0px 20px yellow;
+}
+
+@keyframes pulse{
+    0%{
+        box-shadow: 0px 0px 5px gold;
+    }
+    50%{
+        box-shadow: 0px 0px 20px orange;
+    }
+    100%{
+        box-shadow: 0px 0px 5px gold;
+    }
+}
+</style>
+
+        <script>
+            function login()
+            {
+                
+                var uname=document.getElementById("User Name").value;
+                var password=document.getElementById("Password").value;
+
+                if(password=="jsrk@123")
+                {
+                    alert("loging Sucessfull...")
+                    window.location.href="css1.html";
+                }
+                else
+                {
+                    
+                    alert("user name and password not matched...")
+                }
+
+            }
+        </script>
+    </head>
+
+
+    <body>
+        <center>
+            <br><br>
+            <h1><i><u>YATHRA LOGIN FORM</u></i></h1>
+            <br><br><br><br><br><br>
+            <table>
+                <tr>
+                    <th>Devotee's Name</th>
+                    <td><b>:</b></td>
+                    <td>
+                        <input type="text" id="User Name" >
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>Entry Key</th>
+                    <td><b>:</b></td>
+                    <td>
+                        <input type="text" id="Password">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <button onclick="login()">LOGIN</button>
+                    </td>
+                </tr>
+            </table>
+            
+        </center>
+        
+    </body>
+</html>

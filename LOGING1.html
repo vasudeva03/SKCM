@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evening Walker in Traditional Dress - Update</title>
+    <style>
+        /* ========================================================
+           1. గ్లోబల్ సెట్టింగ్‌లు & ఈవెనింగ్ బ్యాక్‌గ్రౌండ్
+           ======================================================== */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* సాయంత్రం వాతావరణం (Sunset Gradient) */
+            background: linear-gradient( #e2583e , #fdbb2d );
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            perspective: 1000px; /* 3D ఎఫెక్ట్ కోసం */
+        }
+
+        /* నేల/రోడ్డు */
+        .ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(to bottom, #b18408, #eecd73);
+            border-top: 5px solid #1a0c2e;
+            z-index: 1;
+        } 
+
+        /* ඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈ
+           2. ట్రెడిషనల్ డ్రెస్‌లో ఉన్న వ్యక్తి (CSS Art)
+           ඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈඈ */
+        .man-container {
+            position: absolute;
+            bottom: 110px; /* నేలపై */
+            left: -150px;
+            width: 80px;
+            height: 180px;
+            z-index: 2;
+            
+            /* మనిషి నెమ్మదిగా నడుచుకుంటూ రావడం మరియు ఆగిపోవడం */
+            animation: 
+                walkSlowly 7s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                stopWalking 0.1s forwards 7s; /* 7 సెకన్ల తర్వాత ఆగిపోతాడు */
+        }
+
+        /* మనిషి ఆగినప్పుడు కాళ్ల యానిమేషన్ ఆగిపోవడానికి క్లాస్ */
+        .man-container.stopped .leg,
+        .man-container.stopped .arm {
+            animation-play-state: paused !important;
+        }
+
+        /* తల (Head) */
+        .man-head {
+            width: 35px;
+            height: 35px;
+            background: #e0ac69; /* స్కిన్ టోన్ */
+            border-radius: 50%;
+            position: absolute;
+            top: 20px;
+            left: 22.5px;
+            box-shadow: inset -3px -3px 5px rgba(0,0,0,0.2);
+        }
+
+        /* ట్రెడిషనల్ దుస్తులు (ధోతి/కుర్తా) */
+        .man-body {
+            width: 45px;
+            height: 70px;
+            background: #fff; /* తెల్లటి కుర్తా */
+            position: absolute;
+            top: 55px;
+            left: 17.5px;
+            border-radius: 10px 10px 5px 5px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+        
+        /* ఉత్తరీయం/Scarf (ట్రెడిషనల్ లుక్ కోసం) */
+        .man-scarf {
+            width: 15px;
+            height: 80px;
+            background: #d32f2f; /* ఎరుపు రంగు */
+            position: absolute;
+            top: 55px;
+            left: 17.5px;
+            border-radius: 5px;
+            transform: rotate(-5deg);
+        }
+
+        /* చేతులు */
+        .arm {
+            width: 10px;
+            height: 60px;
+            background: #e0ac69;
+            position: absolute;
+            top: 58px;
+            border-radius: 5px;
+            transform-origin: top center;
+        }
+        .arm-left {
+            left: 10px;
+            background: #d4a362;
+            animation: armSwing 1.2s infinite alternate ease-in-out;
+        }
+        .arm-right {
+            right: 10px;
+            animation: armSwing 1.2s infinite alternate-reverse ease-in-out;
+            z-index: -1; /* వెనుక వైపు చెయ్యి */
+        }
+
+        /* కాళ్లు (ధోతితో కూడిన లుక్) */
+        .leg {
+            width: 16px;
+            height: 60px;
+            background: #f5f5f5; /* ధోతి రంగు */
+            position: absolute;
+            top: 120px;
+            border-radius: 0 0 10px 10px;
+            transform-origin: top center;
+        }
+        .leg-left {
+            left: 20px;
+            animation: legSwing 1.2s infinite alternate ease-in-out;
+        }
+        .leg-right {
+            left: 44px;
+            background: #e0e0e0;
+            animation: legSwing 1.2s infinite alternate-reverse ease-in-out;
+            z-index: -1;
+        }
+        /* పాదాలు */
+        .foot {
+            width: 20px;
+            height: 10px;
+            background: #3e2723; /* చెప్పులు */
+            position: absolute;
+            bottom: -8px;
+            left: -2px;
+            border-radius: 5px 10px 5px 5px;
+        }
+
+        /* ========================================================
+           3. తలపై నుండి జారిపడే మూట (Sack)
+           ======================================================== */
+        .sack-wrapper {
+            position: absolute;
+            top: -25px; /* తలపై */
+            left: 10px;
+            width: 60px;
+            height: 50px;
+            /* మూట జారిపడే యానిమేషన్ (7 సెకన్ల వద్ద మొదలవుతుంది) */
+            animation: sackDropUpdate 1.5s forwards 4s; 
+        }
+
+        .man-sack {
+            width: 100%;
+            height: 100%;
+            background: #8B4513; /* బ్రౌన్ కలర్ */
+            border-radius: 50% 50% 40% 40%;
+            position: relative;
+            box-shadow: inset -5px -5px 10px rgba(0,0,0,0.3);
+            /* నడిచేటప్పుడు కొద్దిగా ఊగడం */
+            animation: sackSway 1.2s infinite alternate ease-in-out;
+        }
+        /* మూట ముడి */
+        .man-sack::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            width: 20px;
+            height: 15px;
+            background: #70360f;
+            border-radius: 50%;
+        }
+
+        /* ========================================================
+           4. ట్రాన్స్‌పరెంట్ లాగిన్ ఫామ్ (గ్లాస్మార్ఫిజం)
+           ======================================================== */
+        .login-box {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.521); /* చాలా ట్రాన్స్‌పరెంట్ */
+            backdrop-filter: blur(15px) saturate(180%); /* బ్లర్ ఎఫెక్ట్ */
+            -webkit-backdrop-filter: blur(15px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 35px 40px;
+            border-radius: 25px; /* రౌండెడ్ రెక్టాంగిల్స్ */
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            width: 320px;
+            color: #f1f0f0e8;
+            text-align: center;
+            z-index: 10;
+            
+            /* మొదట దాచి ఉంచి, మూట పడ్డాక బయటకు రావడం */
+            opacity: 0;
+            transform: scale(0.5) translateY(50px);
+            pointer-events: none; /* కనిపించే వరకు నొక్కలేరు */
+            
+            /* మూట కింద పడ్డాక (సుమారు 8.5 సెకన్ల వద్ద) ఫామ్ రావాలి */
+            animation: formAppearUpdate 1s forwards 5.5s; 
+        }
+
+        /* ఫామ్ కనిపించాక దానిపై క్లిక్ చేసేలా చేయడం */
+        @keyframes formAppearUpdate {
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                pointer-events: auto;
+            }
+        }
+
+        .login-box h2 {
+            margin: 0 0 30px 0;
+            font-size: 26px;
+            letter-spacing: 1px;
+            color: #0e0d0dea;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .input-group {
+            margin-bottom: 22px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 18px;
+            font-weight: 550;
+            color: #110000;
+            margin-left: 10px;
+        }
+
+        /* రౌండెడ్ రెక్టాంగిల్ ఇన్‌పుట్ బాక్స్‌లు */
+        .input-group input {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 13px; /* రౌండెడ్ రెక్టాంగిల్ */
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(0, 0, 0, 0.2);
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            border-color: #fdbb2d;
+            background: rgba(0, 0, 0, 0.3);
+            box-shadow: 0 0 10px rgba(253, 187, 45, 0.3);
+        }
+
+        /* లాగిన్ బటన్ */
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(45deg, #e2583e, #fdbb2d);
+            border: none;
+            border-radius: 13px;
+            color: #fff;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(226, 88, 62, 0.3);
+        }
+
+        .login-btn:hover {
+            box-shadow: 0 8px 20px rgba(226, 88, 62, 0.5);
+            transform: translateY(-2px);
+        }
+
+
+        /* ========================================================
+           5. యానిమేషన్ కీఫ్రేమ్‌లు (Updated)
+           ======================================================== */
+        
+        /* 5.1 మనిషి చాలా నెమ్మదిగా నడుచుకుంటూ రావడం */
+        @keyframes walkSlowly {
+            0% { left: -150px; }
+            100% { left: calc(50% - 40px); } /* స్క్రీన్ మధ్యలోకి వస్తాడు */
+        }
+
+        
+        /* 5.4 తలపై నుండి మూట జారి కింద పడటం (Updated) */
+        @keyframes sackDropUpdate {
+            0% { 
+                top: -25px; 
+                left: 10px; 
+                transform: rotate(0deg);
+                opacity: 1;
+            }
+            30% { /* జారడం మొదలవుతుంది */
+                top: 20px;
+                left: 60px;
+                transform: rotate(40deg);
+            }
+            60% { /* నేలపై పడటం */
+                top: 135px;
+                left: 100px;
+                transform: rotate(90deg) scaleY(0.8); /* కొద్దిగా నలగడం */
+                opacity: 1;
+            }
+            80% { /* కొద్దిగా పైకి లేవడం (Bounce) */
+                top: 120px;
+                left: 110px;
+                transform: rotate(100deg) scaleY(1);
+                opacity: 1;
+            }
+            100% { /* ఆవిరైపోవడం (ఫామ్ వచ్చాక) */
+                top: 135px;
+                left: 115px;
+                transform: rotate(95deg) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* 7 సెకన్ల తర్వాత ఆగిపోవడానికి (ఏమీ చేయనవసరం లేదు, forwards ఉంది) */
+        @keyframes stopWalking {
+            to { /* జస్ట్ ఆనిమేషన్ ప్లే స్టేట్ ఆపడానికి JS లేదా CSS క్లాస్ వాడతాం */ }
+        }
+
+        /* 5.2 కాళ్లు/చేతులు ఊగడం (Walking Effect) - కొంచెం నెమ్మదిగా */
+        @keyframes legSwing {
+            0% { transform: rotate(-20deg); }
+            100% { transform: rotate(20deg); }
+        }
+        @keyframes armSwing {
+            0% { transform: rotate(15deg); }
+            100% { transform: rotate(-15deg); }
+        }
+
+        /* 5.3 నడిచేటప్పుడు తలపై మూట కొద్దిగా ఊగడం */
+        @keyframes sackSway {
+            0% { transform: rotate(-2deg); }
+            100% { transform: rotate(2deg); }
+        }
+
+
+    </style>
+</head>
+<body>
+
+    <!-- సాయంత్రం రోడ్డు -->
+    <div class="ground"></div>
+
+    <!-- ట్రెడిషనల్ డ్రెస్‌లో ఉన్న వ్యక్తి మరియు మూట -->
+    <div class="man-container" id="walker">
+        <!-- మూట -->
+        <div class="sack-wrapper">
+            <div class="man-sack"></div>
+        </div>
+        
+        <!-- మనిషి భాగాలు -->
+        <div class="arm arm-right"></div>
+        <div class="leg leg-right"><div class="foot"></div></div>
+        <div class="man-body">
+            <div class="man-scarf"></div>
+        </div>
+        <div class="man-head"></div>
+        <div class="arm arm-left"></div>
+        <div class="leg leg-left"><div class="foot"></div></div>
+    </div>
+
+    <!-- మూటలో నుండి వచ్చే స్టైలిష్ ట్రాన్స్‌పరెంట్ లాగిన్ ఫామ్ -->
+    <div class="login-box">
+        <h2>Login Form </h2>
+        <form onsubmit="event.preventDefault(); alert('Devotee Login Successful!');">
+            
+            <!-- డెవోటీ నేమ్ ఫీల్డ్ -->
+            <div class="input-group">
+                <label for="devoteeName">Devotee Name :</label>
+                <input type="text" id="devoteeName" placeholder="Enter your name" required>
+            </div>
+            
+            <!-- పాస్వర్డ్ ఫీల్డ్ -->
+            <div class="input-group">
+                <label for="password">Password :</label>
+                <input type="password" id="password" placeholder="Enter password" required>
+            </div>
+            
+            <!-- సబ్మిట్ బటన్ -->
+            <button onclick="shift()" class="login-btn">Login</button>
+        </form>
+    </div>
+
+    <!-- చిన్న జావాస్క్రిప్ట్: మనిషి ఆగిపోయినప్పుడు కాళ్ల కదలికను ఆపడానికి -->
+    <script>
+        const walker = document.getElementById('walker');
+        // CSS యానిమేషన్ సమయం (7 సెకన్లు) తర్వాత ఈ ఫంక్షన్ రన్ అవుతుంది
+        setTimeout(() => {
+            walker.classList.add('stopped'); // 'stopped' క్లాస్ యాడ్ చేసి కాళ్ల కదలికను ఆపుతాం
+        }, 7000); // 7000 మిల్లీసెకన్లు = 7 సెకన్లు
+
+         function shift()
+            {
+                var uname=document.getElementById("devoteeName").value;
+                var password=document.getElementById("password").value;
+
+                if(password=="jsrk@123")
+                {
+                    alert("loging Sucessfull...")
+                    window.location.href="css1.html";
+                }
+                else
+                {
+                    
+                    alert("user password not matched...")
+                }
+
+            }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,161 @@
+<html>
+    <head>
+
+
+<style>
+/* ===== GENERAL STYLING ===== */
+body{
+    margin:0;
+    padding:0;
+    font-family: 'Poppins', sans-serif;
+    background-image: url(kbgm2.jpj.png);
+    color:#4a2c00;
+    overflow-x:hidden;
+}
+
+/* ===== HEADING ===== */
+h1{
+    text-align:center;
+    font-size:55px;
+    margin-top:30px;
+    color:#e7dcdce1;
+    text-shadow: 0 0 10px gold,
+                 0 0 20px orange;
+    animation: glow 3s infinite alternate;
+    letter-spacing:3px;
+}
+
+/* Spiritual glowing animation */
+@keyframes glow{
+    from{
+        text-shadow: 0 0 10px gold,
+                     0 0 20px orange;
+    }
+    to{
+        text-shadow: 0 0 20px yellow,
+                     0 0 40px gold,
+                     0 0 60px orange;
+    }
+}
+
+/* ===== PARAGRAPH BOX ===== */
+p{
+    width:80%;
+    margin:40px auto;
+    background: rgba(255, 255, 255, 0.541);
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    line-height:1.8;
+    font-size:18px;
+    animation: fadeIn 2s ease-in-out;
+    backdrop-filter: blur(5px);
+}
+
+/* Fade animation */
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ===== HYPERLINK DESIGN ===== */
+a{
+    display:block;
+    width:320px;
+    margin:40px auto;
+    text-align:center;
+    text-decoration:none;
+    background: linear-gradient(45deg, #ff9900, #ff3300);
+    color:white;
+    padding:18px 25px;
+    border-radius:50px;
+    font-size:22px;
+    font-weight:bold;
+    box-shadow:0 0 15px rgba(255,140,0,0.7);
+    transition:0.4s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+/* Shine effect */
+a::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:rgba(255,255,255,0.4);
+    transform:skewX(-30deg);
+    transition:0.6s;
+}
+
+a:hover::before{
+    left:100%;
+}
+
+/* Hover effect */
+a:hover{
+    transform:scale(1.08);
+    background: linear-gradient(45deg, #ffcc00, #ff6600);
+    box-shadow:0 0 25px gold;
+}
+
+/* ===== FLOATING SPIRITUAL LIGHTS ===== */
+body::before,
+body::after{
+    content:'✨';
+    position:fixed;
+    font-size:40px;
+    animation: float 8s infinite linear;
+    opacity:0.7;
+}
+
+body::before{
+    left:10%;
+    top:100%;
+}
+
+body::after{
+    right:15%;
+    top:100%;
+    animation-delay:4s;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0) rotate(0deg);
+    }
+    to{
+        transform:translateY(-120vh) rotate(360deg);
+    }
+}
+
+</style>
+
+    </head>
+
+    <body>
+        <h1>SPIRITUAL PROGRAMS</h1>
+        <p>
+            At SKCMGOSEVA, we offer a variety of spiritual programs designed to deepen your connection with the divine and foster personal growth. Our programs include:<br>
+
+            1. Bhakti Yoga Classes: Learn the art of devotion through chanting, meditation, and rituals that help you cultivate love and surrender to God.<br>
+
+            2. Bhagavad Gita Study Groups: Explore the timeless wisdom of the Bhagavad Gita with guided discussions and reflections on its teachings.<br>
+
+            3. Meditation Workshops: Experience inner peace and clarity through guided meditation sessions that help you connect with your inner self and the divine.<br>   
+
+            4. Spiritual Retreats: Join us for immersive retreats in serene locations where you can disconnect from the world and focus on your spiritual journey.<br>
+
+        </p>
+
+            <a href="timmings.html">Timings of Programs</a>
+    </body>
+</html>

@@ -1,0 +1,237 @@
+<HTML>
+    <head>
+        <title>TRIP BOOKINGS</title>
+        
+        <style>
+            /* Import a spiritual-style font */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("kbgm2.jpj.png");
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+}
+
+/* Floating glowing circles */
+body::before,
+body::after{
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    filter: blur(80px);
+    animation: floatAura 10s ease-in-out infinite alternate;
+}
+
+body::before{
+    top: -120px;
+    left: -120px;
+}
+
+body::after{
+    bottom: -120px;
+    right: -120px;
+    animation-delay: 3s;
+}
+
+@keyframes floatAura{
+    from{
+        transform: translateY(0px) scale(1);
+    }
+    to{
+        transform: translateY(40px) scale(1.1);
+    }
+}
+
+/* Main container */
+div{
+    width: 75%;
+    max-width: 850px;
+    padding: 40px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 0 40px rgba(173, 216, 230, 0.2);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    animation: fadeIn 2s ease;
+}
+
+/* Glowing animation around container */
+div::before{
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 25px;
+    padding: 2px;
+    background: linear-gradient(
+        45deg,
+        #c084fc,
+        #60a5fa,
+        #f9a8d4,
+        #c084fc
+    );
+    background-size: 300% 300%;
+    z-index: -1;
+    animation: borderGlow 6s linear infinite;
+}
+
+@keyframes borderGlow{
+    0%{
+        background-position: 0% 50%;
+    }
+    50%{
+        background-position: 100% 50%;
+    }
+    100%{
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Heading */
+h1{
+    font-family: 'Cinzel', serif;
+    font-size: 3rem;
+    color: #f8fafc;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    text-shadow: 0 0 15px rgba(255,255,255,0.7);
+    animation: glowText 3s ease-in-out infinite alternate;
+}
+
+@keyframes glowText{
+    from{
+        text-shadow: 0 0 10px #c084fc;
+    }
+    to{
+        text-shadow: 0 0 25px #60a5fa;
+    }
+}
+
+/* Paragraph styling */
+p{
+    color: #e2e8f0;
+    font-size: 1.08rem;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+/* Highlighted text */
+u{
+    color: #080808ec;
+    text-decoration: none;
+    border-bottom: 1px dashed #080808ea;
+}
+
+b{
+    color: #050505e7;
+    font-size: 1.05rem;
+}
+
+/* Button styling */
+button{
+    margin-top: 15px;
+    padding: 14px 34px;
+    border: none;
+    border-radius: 40px;
+    background: linear-gradient(
+        135deg,
+        #c084fc,
+        #60a5fa
+    );
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 0 20px rgba(192,132,252,0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Spiritual shining effect */
+button::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.3);
+    transform: skewX(-25deg);
+    transition: 0.7s;
+}
+
+button:hover::before{
+    left: 120%;
+}
+
+button:hover{
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 30px rgba(96,165,250,0.9);
+}
+
+/* Responsive Design */
+@media(max-width:768px){
+
+    div{
+        width: 90%;
+        padding: 25px;
+    }
+
+    h1{
+        font-size: 2.2rem;
+    }
+
+    p{
+        font-size: 0.95rem;
+    }
+}
+
+</style>
+    </head>
+
+    <body>
+       <center><h1>TRIP BOOKINGS</h1></center>
+       <div>
+            <p>Here you can view and manage all your trip bookings.
+                You can see the details of each booking, including the destination, dates, and status.
+                You can also cancel or modify your bookings as needed.
+                Stay organized and keep track of your travel plans with ease!
+            </p>
+
+            <p>To create your bookings, click on the <u>"Login Form"</u> 
+                to login using password : <u><b>jsrk@123</b></u> then fill out the required information.
+            </p>
+
+            <a href="LOGING1.html"><button>Login Form</button></a>
+        
+        </div>
+    </body>
+</HTML>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Donations Page</title>
+
+  <style>
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #fff7ed, #fef3c7, #fde68a);
+    position: relative;
+}
+
+/* Floating Spiritual Glow Circles */
+body::before,
+body::after{
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    z-index: -1;
+    animation: floatGlow 8s infinite alternate ease-in-out;
+}
+
+body::before{
+    background: #facc15;
+    top: -100px;
+    left: -100px;
+}
+
+body::after{
+    background: #fb923c;
+    bottom: -100px;
+    right: -100px;
+}
+
+@keyframes floatGlow{
+    from{
+        transform: translateY(0px) translateX(0px);
+    }
+    to{
+        transform: translateY(30px) translateX(20px);
+    }
+}
+
+/* Decorative Om Symbol */
+.spiritual-symbol{
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 70px;
+    color: rgba(255,255,255,0.4);
+    animation: rotateSymbol 20s linear infinite;
+}
+
+@keyframes rotateSymbol{
+    from{
+        transform: rotate(0deg);
+    }
+    to{
+        transform: rotate(360deg);
+    }
+}
+
+/* Main Container */
+.container{
+    width: 90%;
+    max-width: 1100px;
+    margin: 60px auto;
+    text-align: center;
+    padding: 40px;
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(12px);
+    border-radius: 30px;
+    border: 1px solid rgba(255,255,255,0.3);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+
+/* Heading */
+h1{
+    font-size: 50px;
+    color: #92400e;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 10px rgba(255,255,255,0.6);
+}
+
+p{
+    color: #6b4f1d;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+/* Donation Cards */
+.donation-box{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 30px;
+}
+
+/* Card Design */
+.card{
+    background: rgba(255,255,255,0.35);
+    border-radius: 25px;
+    padding: 35px 25px;
+    position: relative;
+    overflow: hidden;
+    transition: 0.5s;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* Animated Shine Effect */
+.card::before{
+    content: "";
+    position: absolute;
+    top: -120%;
+    left: -40%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.5),
+        transparent
+    );
+    transform: rotate(25deg);
+    transition: 0.8s;
+}
+
+.card:hover::before{
+    top: 100%;
+    left: 100%;
+}
+
+/* Card Hover */
+.card:hover{
+    transform: translateY(-12px) scale(1.03);
+    box-shadow: 0 15px 45px rgba(255, 153, 0, 0.25);
+}
+
+/* Card Heading */
+.card h2{
+    font-size: 24px;
+    color: #7c2d12;
+    margin-bottom: 20px;
+}
+
+/* Divine Button */
+button{
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 5px 20px rgba(255,140,0,0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Button Glow */
+button::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.3);
+    transition: 0.5s;
+}
+
+button:hover::before{
+    left: 100%;
+}
+
+button:hover{
+    transform: scale(1.08);
+    box-shadow: 0 10px 30px rgba(255,140,0,0.5);
+}
+
+/* Bank Details */
+.bank-details{
+    margin-top: 20px;
+    background: rgba(255,255,255,0.5);
+    padding: 18px;
+    border-radius: 18px;
+    text-align: left;
+    display: none;
+    animation: detailsFade 0.6s ease;
+    border-left: 5px solid #f59e0b;
+}
+
+@keyframes detailsFade{
+    from{
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+
+.bank-details p{
+    margin: 10px 0;
+    color: #4b5563;
+    font-size: 15px;
+}
+
+/* Floating Decorative Lamps */
+.lamp{
+    position: absolute;
+    font-size: 45px;
+    animation: floatLamp 4s infinite ease-in-out alternate;
+    opacity: 0.7;
+}
+
+.lamp1{
+    top: 100px;
+    left: 40px;
+}
+
+.lamp2{
+    bottom: 100px;
+    right: 40px;
+}
+
+@keyframes floatLamp{
+    from{
+        transform: translateY(0px);
+    }
+    to{
+        transform: translateY(15px);
+    }
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+    h1{
+        font-size: 36px;
+    }
+
+    .container{
+        padding: 25px;
+    }
+
+    .card{
+        padding: 25px 20px;
+    }
+}
+
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Donation Services</h1>
+    <p>Select a donation type to view bank details</p>
+
+    <div class="donation-box">
+
+      <!-- Food Raw Material Donation -->
+      <div class="card">
+        <h2>Food Raw Material Donation</h2>
+
+        <button onclick="showDetails('food')">
+          View Bank Details
+        </button>
+
+        <div class="bank-details" id="food">
+          <p><strong>Bank Name:</strong> SBI Bank</p>
+          <p><strong>Account Name:</strong> Food Donation Trust</p>
+          <p><strong>Account Number:</strong> 1234567890</p>
+          <p><strong>IFSC Code:</strong> SBIN0001234</p>
+        </div>
+      </div>
+
+      <!-- Animal Feed Donation -->
+      <div class="card">
+        <h2>Gomatha Feed Donation</h2>
+
+        <button onclick="showDetails('animal')">
+          View Bank Details
+        </button>
+
+        <div class="bank-details" id="animal">
+          <p><strong>Bank Name:</strong> HDFC Bank</p>
+          <p><strong>Account Name:</strong> Goseva Trust</p>
+          <p><strong>Account Number:</strong> 9876543210</p>
+          <p><strong>IFSC Code:</strong> HDFC0005678</p>
+        </div>
+      </div>
+
+      <!-- Amount Donation -->
+      <div class="card">
+        <h2>Amount<br> Donation</h2>
+
+        <button onclick="showDetails('amount')">
+          View Bank Details
+        </button>
+
+        <div class="bank-details" id="amount">
+          <p><strong>Bank Name:</strong> ICICI Bank</p>
+          <p><strong>Account Name:</strong> Helping Hands Foundation</p>
+          <p><strong>Account Number:</strong> 1122334455</p>
+          <p><strong>IFSC Code:</strong> ICIC0009876</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function showDetails(id){
+
+      // Hide all bank details
+      let details = document.querySelectorAll('.bank-details');
+
+      details.forEach(function(item){
+        item.style.display = "none";
+      });
+
+      // Show selected details
+      document.getElementById(id).style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
